@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Pre-commit hook: format check + clippy (mirrors `just lint` / CI).
+# Installed via `just hooks` (sets core.hooksPath to .githooks).
+set -euo pipefail
+
+if ! command -v just >/dev/null 2>&1; then
+  echo "pre-commit: 'just' not found — run 'mise install' or skip with --no-verify" >&2
+  exit 1
+fi
+
+just lint

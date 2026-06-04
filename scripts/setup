@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# postCreate orchestrator for the dev container.
+# 1. Installs project tools declared in mise.toml (rust, just, nextest, audit, chezmoi).
+# 2. Applies the starter chezmoi dotfiles if DevPod hasn't already injected its own.
+# 3. Installs the git pre-commit hook (fmt check + clippy).
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+# Trust the repo's mise config, then install all declared tools.
+mise trust
+mise install
+
+# Apply starter dotfiles only if DevPod's --dotfiles flow hasn't already run chezmoi.
+if command -v chezmoi >/dev/null 2>&1 && [ ! -d "$HOME/.local/share/chezmoi" ] && [ -d "$PWD/dotfiles" ]; then
+  chezmoi init --apply --source "$PWD/dotfiles" || true
+fi
+
+# Mark the workspace safe: the bind-mounted dir is owned by the host uid, not the
+# container user, which otherwise trips git's "dubious ownership" guard (blank SCM).
+git config --global --add safe.directory "$PWD"
+
+# Install the git pre-commit hook (fmt check + clippy).
+git config core.hooksPath .githooks
+
+mise current

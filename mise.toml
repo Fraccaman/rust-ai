@@ -1,0 +1,10 @@
+# Project tool versions — installed at container runtime by `mise install`.
+# Mirrors the toolchain used by the justfile and CI so the dev container == CI.
+[tools]
+"aqua:tamasfe/taplo" = "latest"
+"cargo:cargo-audit" = "latest"
+"cargo:cargo-nextest" = "latest"
+just = "latest"
+rust = { version = "stable", components = "rustfmt,clippy" }
+# chezmoi is installed via mise so it is available for the postCreate setup script.
+chezmoi = "latest"

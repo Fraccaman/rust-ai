@@ -1,0 +1,9 @@
+[user]
+    name = {{ .name | default (promptStringOnce . "name" "Git user name") }}
+    email = {{ .email | default (promptStringOnce . "email" "Git email") }}
+[init]
+    defaultBranch = main
+[alias]
+    st = status
+    co = checkout
+    br = branch

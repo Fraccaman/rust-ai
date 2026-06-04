@@ -1,0 +1,10 @@
+# Starter bash config (chezmoi-managed). Push to your own dotfiles repo later,
+# then use `devpod up . --dotfiles <url>` to take over.
+
+# Activate mise (no-op if already activated by /etc/bash.bashrc).
+command -v mise >/dev/null 2>&1 && eval "$(mise activate bash)"
+
+# Convenience aliases.
+alias ll='ls -alF'
+alias gs='git status'
+alias j='just'

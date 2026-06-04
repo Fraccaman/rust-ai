@@ -1,0 +1,7 @@
+edition = "2021"
+max_width = 100
+newline_style = "Unix"
+
+# Nightly-only options — uncomment when formatting on nightly (`cargo +nightly fmt`).
+# imports_granularity = "Module"
+# group_imports = "StdExternalCrate"

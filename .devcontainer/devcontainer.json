@@ -1,0 +1,20 @@
+{
+  "name": "app",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  // mise installs all tooling + chezmoi applies dotfiles after the container is created.
+  "postCreateCommand": "bash scripts/setup",
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
+        "anthropic.claude-code",
+        "MermaidChart.vscode-mermaid-chart"
+      ]
+    }
+  }
+}

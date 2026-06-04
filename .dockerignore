@@ -1,0 +1,36 @@
+# Build artifacts
+/target
+**/target
+
+# Version control
+.git
+.gitignore
+
+# CI / editor / tooling
+.github
+.devcontainer
+.editorconfig
+.vscode
+.idea
+.claude
+.config
+dotfiles
+scripts
+mise.toml
+clippy.toml
+rustfmt.toml
+justfile
+
+# Docs
+README.md
+AGENTS.md
+CLAUDE.md
+
+# Docker
+Dockerfile
+.dockerignore
+
+# OS / misc
+.DS_Store
+*.log
+*.tmp
